@@ -4,7 +4,7 @@ A small concept prototype of a reverse vending machine that accepts recyclable i
 (cans and PET bottles) and rejects others. It consists of a CAD concept model and a
 simulation of the control logic. No physical machine has been built.
 
-![Closed design](docs/images/closed_views.png)
+![Closed design](CAD%20Views.png)
 
 ## Features
 - CAD concept: frame, front panel with 110 mm inlet, intake tube, LED ring, proximity sensor, camera, bin floor, see-through side and back panels, top cover
@@ -29,7 +29,7 @@ inductive (metal) sensor and another for a camera-based PET classification.
 
 ## Run the simulation
 1. Create a new Arduino Uno project on [Wokwi](https://wokwi.com).
-2. Copy in `sketch/sketch.ino` and `sketch/diagram.json`, and add the `Servo` library.
+2. Copy in [`sketch.ino`](sketch.ino) and [`diagram.json`](diagram.json), and add the `Servo` library.
 3. Press Play, set the switches, then set the sensor distance below 15 cm.
 
 | Item | Upper switch (metal) | Lower switch (PET) | Result |
@@ -38,7 +38,7 @@ inductive (metal) sensor and another for a camera-based PET classification.
 | PET bottle | Left | Right | Accepted, green |
 | Other | Left | Left | Rejected, red |
 
-![Test results](docs/images/wokwi_test_results.png)
+![Test results](wokwi_test_results.png)
 
 ## Pin map
 | Component | Arduino pin |
@@ -50,12 +50,19 @@ inductive (metal) sensor and another for a camera-based PET classification.
 
 The flap and servo are not yet modelled in CAD.
 
-## Repository structure
-```
-cad/       STEP model, CadQuery source, SolidWorks macro (untested, no stored items)
-sketch/    Arduino code and Wokwi circuit
-docs/      Project report (PDF) and images
-```
+## Project files
+| File | What it is |
+|---|---|
+| [Demo video](Reverse_Vending_Machine_Demo.mp4) | Concept animation of the machine |
+| [Report](Report%20%28RVM%29.pdf) | Full project report |
+| [CAD Front](CAD%20Front.png) | Front picture of the model |
+| [CAD Views](CAD%20Views.png) | Front and back pictures |
+| [sketch.ino](sketch.ino) | Arduino code |
+| [diagram.json](diagram.json) | Wokwi circuit |
+| [libraries.txt](libraries.txt) | Required library |
+| [Circuit picture](wokwi_circuit.png) | Circuit in Wokwi |
+| [Test results](wokwi_test_results.png) | Simulation output |
+| [LICENSE](LICENSE) | MIT licence |
 
 ## Future work
 - Camera-based image classification of bottles
@@ -63,12 +70,9 @@ docs/      Project report (PDF) and images
 - Model the reject flap, an emptying door and mounting hardware
 - Build and test a physical prototype
 
-## Acknowledgement
-Developed with AI assistance (Claude) for the CAD model, code and documentation.
-
 ## Team
 Muhammad Yasin and Inamullah, Mechanical Engineering, NED University of Engineering & Technology
 
-Project given by the Smart City Lab, CS Department, NED University. Submitted to Dr. Khurram.
+Project given by the Smart City Lab, CS Department, NED University. Supervision Dr. Khurram.
 
-Full report: [docs/Report.pdf](docs/Report.pdf)
+Full report: [Report (PDF)](Report%20%28RVM%29.pdf)
